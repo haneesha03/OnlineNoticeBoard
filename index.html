@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Notice Board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🏛️ College Online Notice Board</h1>
+        <div class="header-right">
+            <span id="userInfo" style="margin-right: 15px; color: white;"></span>
+            <a href="#" id="authLink" class="admin-link">Admin Login</a>
+            <a href="#" id="logoutLink" class="admin-link" style="display: none;">Logout</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2>Latest Notices</h2>
+        <div class="notice-filters">
+            <input type="text" id="searchBar" placeholder="Search notices by title...">
+            <select id="categoryFilter">
+                <option value="">All Categories</option>
+                <option value="Academic">Academic</option>
+                <option value="Events">Events</option>
+                <option value="General">General</option>
+            </select>
+        </div>
+
+        <!-- Staff: Show button to add notice -->
+        <div id="staffActions" style="display: none; margin-bottom: 20px;">
+            <button id="addNoticeBtn" class="btn btn-primary">+ Add New Notice</button>
+        </div>
+
+        <!-- Add/Edit Notice Modal -->
+        <div id="noticeModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 id="modalTitle">Add New Notice</h2>
+                <form id="noticeForm">
+                    <label for="noticeTitle">Title:</label>
+                    <input type="text" id="noticeTitle" required>
+
+                    <label for="noticeContent">Content:</label>
+                    <textarea id="noticeContent" rows="5" required></textarea>
+
+                    <label for="noticeCategory">Category:</label>
+                    <select id="noticeCategory" required>
+                        <option value="Academic">Academic</option>
+                        <option value="Events">Events</option>
+                        <option value="General">General</option>
+                    </select>
+
+                    <button type="submit" id="submitBtn">Publish Notice</button>
+                    <p id="message" style="color: green; margin-top: 10px; display: none;">Notice Published Successfully!</p>
+                </form>
+            </div>
+        </div>
+
+        <div id="noticesContainer" class="notice-grid">
+            <p id="noNotices" style="text-align: center; display: none;">No notices available right now.</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Online Notice Board. Developed using HTML, CSS, JavaScript & Node.js Backend.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
